@@ -183,7 +183,7 @@ public class AccountViewModel : ViewModelBase
             {
                 var confirmations = (await SdaWithCredentials.SteamGuardAccount.FetchConfirmationAsync()).Where(t =>
                     t.ConfirmationType is ConfirmationType.Trade or ConfirmationType.MarketSellTransaction
-                        or ConfirmationType.Recovery).ToArray();
+                        or ConfirmationType.Recovery or ConfirmationType.Order).ToArray();
 
                 var window = new ConfirmationsWindow(confirmations, SdaWithCredentials.SteamGuardAccount);
 
@@ -328,7 +328,7 @@ public class DefaultAccountViewCommandStrategy : IAccountViewCommandStrategy
 
             confirmations = confirmations.Where(t =>
                 t.ConfirmationType is ConfirmationType.Trade or ConfirmationType.MarketSellTransaction or ConfirmationType.WebKey
-                    or ConfirmationType.Recovery).ToArray();
+                    or ConfirmationType.Recovery or ConfirmationType.Order).ToArray();
 
             var window = new ConfirmationsWindow(confirmations, _accountViewModel.SdaWithCredentials.SteamGuardAccount);
 

@@ -46,6 +46,7 @@ public class ConfirmationItemViewModel : ViewModelBase
             ConfirmationType.Trade => "Trade",
             ConfirmationType.MarketSellTransaction => "Market",
             ConfirmationType.Recovery => "Account",
+            ConfirmationType.Order => "Order",
             _ => "",
         };
 

@@ -47,7 +47,7 @@ public class ConfirmationsViewModel : ViewModelBase
             try
             {
                 var newConfirmations = (await steamGuardAccount.FetchConfirmationAsync())
-                    .Where(t => t.ConfirmationType is ConfirmationType.Trade or ConfirmationType.MarketSellTransaction)
+                    .Where(t => t.ConfirmationType is ConfirmationType.Trade or ConfirmationType.MarketSellTransaction or ConfirmationType.Order)
                     .ToArray();
 
                 SdaConfirmations = newConfirmations;
